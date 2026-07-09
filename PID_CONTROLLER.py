@@ -31,5 +31,5 @@ def drive_straight(speed, distance, target_heading):
     left_motor.dc(speed + correction)
     # apply correction to both motors
     wait(10)
-    error = last_error
+    last_error = error
     # this resets the derivative so we can calculate it again in the beginning of the next loop
