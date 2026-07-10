@@ -170,12 +170,6 @@ def drive_straight(speed, distance, target_heading):
         left_motor.brake()
         right_motor.brake()
     
-    if abs(hub.imu.heading()) <= 0.1:
-        print('PID calibrated!')
-    elif abs(hub.imu.heading()) <= 1:
-        print('Not far off, but still needs to be calibrated. Tweak one of the variables.')
-    elif abs(hub.imu.heading()) > 1:
-        print('Charge the robot or change the variables. It is,'+hub_battery+'%')
 
 #30
 #40
