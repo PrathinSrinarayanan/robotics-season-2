@@ -1,4 +1,4 @@
-def drive_curve(angle, radius, speed):
+def driveCurve(angle, radius, speed):
     kp = 2.5
     ki = 0.02
     kd = 1.2
