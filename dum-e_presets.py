@@ -21,7 +21,7 @@ c_motor.control.limits(speed=2000)
 d_motor.control.limits(speed=2000)
 
 
-def drive_curve(angle, radius, speed):
+def driveCurve(angle, radius, speed):
     kp = 2.5
     ki = 0.02
     kd = 1.2
@@ -86,7 +86,7 @@ def drive_curve(angle, radius, speed):
     right_motor.brake()
     left_motor.brake()
 
-def acc_turn(target_angle):
+def accTurn(target_angle):
 
     kp = 3.0
 
@@ -127,7 +127,7 @@ def acc_turn(target_angle):
 
 # Don't forget to import umath and math!!!!!!!!
 
-def drive_straight(speed, distance, target_heading):
+def driveStraight(speed, distance, target_heading):
     # kp represents how hard the robot reacts to the inital error
     kp = 5.5
     # ki represents how hard we have to react to the persistent drift (like if a wheel drags)
