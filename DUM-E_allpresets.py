@@ -125,8 +125,6 @@ def accTurn(target_angle):
     left_motor.hold()
     right_motor.hold()
 
-# Don't forget to import umath and math!!!!!!!!
-
 def driveStraight(speed, distance, target_heading):
     # kp represents how hard the robot reacts to the inital error
     kp = 5.5
