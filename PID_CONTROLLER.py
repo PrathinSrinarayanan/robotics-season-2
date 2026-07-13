@@ -1,6 +1,6 @@
 # Don't forget to import umath and math!!!!!!!!
 
-def drive_straight(speed, distance, target_heading):
+def driveStraight(speed, distance, target_heading):
     # kp represents how hard the robot reacts to the inital error
     kp = 5.5
     # ki represents how hard we have to react to the persistent drift (like if a wheel drags)
