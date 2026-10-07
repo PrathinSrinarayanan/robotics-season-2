@@ -87,17 +87,20 @@ def driveCurve(angle, radius, speed):
     left_motor.brake()
 
 def accTurn(target_angle):
-
     kp = 3.0
-
-    max_speed = 600
     tolerance = 0.5
 
     hub.imu.reset_heading(0)
     wait(100)
 
-    while True:
+    # Get the motor's maximum allowed speed setting
+    max_motor_speed = left_motor.control.limits()[0]
 
+    # Scale max_speed based on target angle size, capped by the motor's limit
+    calculated_max = abs(target_angle) * 10
+    max_speed = max(100, min(max_motor_speed, calculated_max))
+
+    while True:
         error = target_angle - hub.imu.heading()
 
         if abs(error) <= tolerance:
@@ -105,20 +108,18 @@ def accTurn(target_angle):
 
         speed = kp * error
 
-        # Clamp only the maximum speed
+        # Clamp speed using the dynamic max_speed limit
         if speed > max_speed:
             speed = max_speed
         elif speed < -max_speed:
             speed = -max_speed
 
-        # Let it slow almost to a crawl
+        # Keep a minimum speed so the motors do not stall
         if abs(speed) < 10:
             speed = 10 if speed > 0 else -10
 
         left_motor.run(speed)
         right_motor.run(-speed)
-
-        print("Heading:", hub.imu.heading(), " Error:", error, " Speed:", speed)
 
         wait(10)
 
