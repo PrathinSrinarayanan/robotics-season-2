@@ -121,6 +121,8 @@ def accTurn(target_angle):
         left_motor.run(speed)
         right_motor.run(-speed)
 
+        print("Heading:", hub.imu.heading(), " Error:", error, " Speed:", speed)
+        
         wait(10)
 
     left_motor.hold()
