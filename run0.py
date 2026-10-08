@@ -1,0 +1,5 @@
+driveStraight(-60, 140, 0)
+wait(10)
+driveStraight(-30, 60, 0)
+driveStraight(-70, 40, 0)
+driveStraight(60, 190, 0)
