@@ -81,10 +81,10 @@ async def run2():
     await c_motor.run_angle(200, -200)
     await driveStraight(-100, 200)
     await turnRight(45, 200)
-    await driveStraight(-330, 250)
+    await driveStraight(-320, 250)
     await turnLeft(45, 200)
     await multitask(
-        driveStraight(200, 90),
+        driveStraight(180, 90),
         d_motor.run_angle(100, -100)
     )
     await driveStraight(-45, 200)
@@ -96,111 +96,141 @@ async def run2():
     
 
 async def run4():
-    await turnLeft(55, 300)  
+    await driveStraight(620, 500)
+    await turnRight(90, 200)
+    await driveStraight(250, 250)
+    await turnLeft(90, 200)
+    await driveStraight(70, 250)
     await multitask(
-        driveStraight(500, 600),
-        d_motor.run_angle(100, 100)
-    ) 
-    await turnRight(45, 300)
-    await driveStraight(180, 300)
-    await turnLeft(80, 180)
-    await driveStraight(45, 200)
-    await d_motor.run_angle(150, -65)
-    await wait(500)
-    await multitask(
-    driveStraight(-150, 80),
-    d_motor.run_angle(150, -65)
+        d_motor.run_angle(300, -350),
+        c_motor.run_angle(90, 90),
+        race=False
     )
-    await driveStraight(30, 100)
-    await d_motor.run_angle(150, 20)
-    await driveStraight(-60, 60)
-    await d_motor.run_angle(150, 100)
-    await driveStraight(100, 120)
-    await turnRight(20, 100)
-    await c_motor.run_angle(70, -90)
-    
-    
-    
+    await driveStraight(-70, 250)
+    await d_motor.run_angle(300, 250)
 
-    # await driveStraight(45, 200)
-    # await turnRight(10, 100)
-    # await c_motor.run_angle(60, -40)
-    # wait(1000)
-    # await multitask(
-    #     c_motor.run_angle(90, 70),
-    #     turnLeft(10, 80)
-    # )
-    # await turnRight(50, 80) 
-    # await driveStraight(-625, 300)
-    # await turnRight(45, 90)
-    
 
 async def run3():
     await driveStraight(400, 300)
     await turnRight(17, 90)
+
     await driveStraight(50, 200)
+
     await d_motor.run_angle(100, 65)
     await driveStraight(-150, 300)
-    await turnRight(20, 90)
+
+    await turnRight(30, 90)
     await d_motor.run_angle(-90, 100)
     await multitask(
-        turnLeft(37, 90),
-        d_motor.run_angle(90, 100)
+        turnLeft(57, 90),
+        d_motor.run_angle(90, 150),
+        race=False
     )
-    await multitask (
-        driveStraight(-275, 300),
-        c_motor.run_angle(100, 270)
-    )
-    await wait(5000)
-    await driveStraight(500, 300)
-    await turnRight(20, 200)
-    await driveStraight(-100, 600)
-    await turnLeft(50, 130)
-    await driveStraight(200, 250)
-    await multitask(
-        turnRight(110, 200),
-        c_motor.run_angle(160, 250)
-    )
-    await driveStraight(10, 100)
-    await c_motor.run_angle(-100, 70)
-    await driveStraight(-150, 300)
-    await turnRight(60, 100)
-    await driveStraight(600, 400)
-    wait(500)
-    await driveStraight(475, 800)
-    await turnLeft(5, 100)
+    await c_motor.run_until_stalled(300)
+    await driveStraight(125, 100)
+    await turnRight(40, 200)
+    await turnLeft(30, 100)
+    await driveStraight(-400, 400)
+    
+    # await multitask (
+    #     driveStraight(-275, 300),
+    #     c_motor.run_angle(100, 270)
+    # )
+
+
+
+    #--------------Dont delete pls-------------------------------#
+    # await wait(5000)
+    # await driveStraight(500, 300)
+    # await turnRight(20, 200)
+    # await driveStraight(-100, 600)
+    # await turnLeft(50, 130)
+    # await driveStraight(220, 250)
+    # await driveStraight(40, 100)
+    # await c_motor.run_angle(-200, 200)
+    # await turnRight(110, 200)
+    # await driveStraight(-100, 100)
+    # await c_motor.run_angle(200, 280)
+    # await turnRight
+    # await driveStraight(30, 100)
+    # await c_motor.run_angle(1000, -200)
+    # await driveStraight(-150, 300)
+    # await turnRight(60, 100)
+    # await driveStraight(600, 400)
+
 
 
 async def run0():
     await driveStraight(-450, 400)
-    await driveStraight(200, 400)
-    await turnLeft(105, 200)
-    await d_motor.run_angle(250,-185)
-    await  driveStraight(330, 400)
-    await d_motor.run_angle(275, 60)
+    await driveStraight(400, 400)
+    await turnLeft(120, 200)
+    await d_motor.run_angle(250,-250)
+    await driveStraight(330, 400)
+    await turnLeft(16, 90)
+    await driveStraight(90, 100)
+    await d_motor.run_until_stalled(250)
     await multitask(
-        d_motor.run_angle(30, 60),
+        d_motor.run_angle(30, 55),
         driveStraight(-90,-100),
         race = False
     )
-    await turnRight(160, 200)
-    await driveStraight(200,200)
+    await turnLeft(50, 100)
+    await multitask(
+    driveStraight(400,200),
+    d_motor.run_angle(250,-100),
+    c_motor.run_angle(300, 200),
+    race=False
+    )
+    await turnLeft(33, 100)
+    await driveStraight(135, 300)
+    await c_motor.run_angle(-300, 200)
+    await driveStraight(-205, 300)
+    await turnRight(60, 100)
+    await driveStraight(-600, 800)
 
 async def run1():
-    await driveStraight(-300, 300)
-    await driveStraight(600, 600)
-    await turnLeft(20, 100)
-    await driveStraight(-100, 200)
-    await turnRight(23, 100)
-    await driveStraight(150, 400)
-    await d_motor.run_angle(200, 150)
-    await driveStraight(-50, 100)
-    await d_motor.run_angle(200, -125)
-    await driveStraight(50, 200)
-    await d_motor.run_angle(200, 200)
+    # await driveStraight(-600, 600)
+    # await driveStraight(600, 600)
+    # drive_base.use_gyro(False)
+    # await wait(2500)
+    # drive_base.use_gyro(True)
+    await multitask(
+        driveStraight(690, 600),
+        d_motor.run_angle(-200, 250)
+    )
+    # await driveStraight(20, 100)
+    await d_motor.run_angle(2000, 260)
+    await d_motor.run_angle(1000, -270)
+    await d_motor.run_angle(2000, 240)
+    await d_motor.run_angle(1000, -240)
+    await driveStraight(-110, 500)
+    await turnRight(90, 250)
+    await driveStraight(220, 500)
+    await turnLeft(90, 250)
+    await driveStraight(270, 100)
+    await driveStraight(-40, 200)
+    await turnRight(12, 200)
+    await d_motor.run_angle(400, 90)
+    await turnRight(15, 200)
+    await driveStraight(-150, 300)
+    await turnRight(30, 200)
+    await driveStraight(400, 500)
+
+    # await driveStraight(-180, 300)
+    # await turnRight(35, 200)
+    # await driveStraight(-370, 500)
+    # await turnRight(48, 270)
+    # await driveStraight(700, 500)
+    # await turnRight(28, 200)
+    # await driveStraight(500, 600)
 
 
-selected = hub_menu('0','1',"2", "3", "4")
+async def runN():
+    await driveStraight(840, 500)
+    await d_motor.run_angle(-600, 2000)
+    
+
+selected = hub_menu('0','1',"2", "3", "4", "N")
 if selected == '1':
     run_task(run1())
 if selected == "0":
@@ -211,3 +241,5 @@ if selected == "3":
     run_task(run3())
 if selected == "4":
     run_task(run4())
+if selected == "N":
+    run_task(runN())
